@@ -1,7 +1,9 @@
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { photo, hasPhoto, slotInfo } from '../siteImages';
 import { mailto } from '../contact';
-import { BadgePercent, PenTool, Timer, ShieldCheck, ArrowRight } from 'lucide-react';
+import { BadgePercent, PenTool, Timer, ShieldCheck, ArrowRight, ZoomIn } from 'lucide-react';
+// 회로·시퀀스 설계 칸을 누르면 여는 전체 도면 (SISO 설계 단선결선도)
+import sldFull from '../assets/drawings/sld-full.png';
 
 const reasons = [
   {
@@ -26,7 +28,8 @@ const reasons = [
   },
 ];
 
-const proofSlots = ['partner-team', 'partner-work', 'partner-panel', 'factory-registration'];
+// 공장등록증명서는 '공장등록·생산 체계' 섹션(FactorySection)에서 따로 보여 줍니다.
+const proofSlots = ['partner-team', 'partner-work', 'partner-panel'];
 
 export function PartnerSection() {
   const proofs = proofSlots.filter(hasPhoto);
@@ -64,20 +67,42 @@ export function PartnerSection() {
 
           {/* Real work photos */}
           <div className="grid grid-cols-2 gap-3">
-            {proofs.map((slot, i) => (
-              <figure
-                key={slot}
-                className={`relative overflow-hidden ${i === 0 && proofs.length % 2 === 1 ? 'col-span-2' : ''}`}
-              >
-                <ImageWithFallback
-                  {...photo(slot)}
-                  className={`w-full object-cover ${i === 0 && proofs.length % 2 === 1 ? 'h-64' : 'h-56'}`}
-                />
-                <figcaption className="absolute bottom-0 left-0 right-0 bg-zinc-900/70 px-3 py-1.5 text-sm text-zinc-200">
-                  {slotInfo(slot).label}
-                </figcaption>
-              </figure>
-            ))}
+            {proofs.map((slot, i) => {
+              const wide = i === 0 && proofs.length % 2 === 1;
+              const height = wide ? 'h-64' : 'h-56';
+              // 도면 칸: 잘리지 않게 흰 바탕에 맞춰 넣고, 누르면 전체 도면을 엽니다.
+              if (slot === 'partner-panel') {
+                return (
+                  <a
+                    key={slot}
+                    href={sldFull}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group relative overflow-hidden block bg-white border border-zinc-200 ${wide ? 'col-span-2' : ''}`}
+                  >
+                    <ImageWithFallback
+                      {...photo(slot)}
+                      className={`w-full ${height} object-contain p-3 pb-11 transition-transform duration-300 group-hover:scale-[1.03]`}
+                    />
+                    <span className="absolute bottom-0 left-0 right-0 bg-zinc-900/80 px-3 py-1.5 text-sm text-zinc-200 flex items-center justify-between gap-2">
+                      <span className="truncate">{slotInfo(slot).label}</span>
+                      <span className="flex items-center gap-1 text-xs text-zinc-400 shrink-0">
+                        <ZoomIn className="w-3.5 h-3.5" />
+                        크게 보기
+                      </span>
+                    </span>
+                  </a>
+                );
+              }
+              return (
+                <figure key={slot} className={`relative overflow-hidden ${wide ? 'col-span-2' : ''}`}>
+                  <ImageWithFallback {...photo(slot)} className={`w-full object-cover ${height}`} />
+                  <figcaption className="absolute bottom-0 left-0 right-0 bg-zinc-900/70 px-3 py-1.5 text-sm text-zinc-200">
+                    {slotInfo(slot).label}
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
         </div>
 

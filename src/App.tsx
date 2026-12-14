@@ -7,11 +7,16 @@ import { ProductGallerySection } from './components/ProductGallerySection';
 import { FeaturesSection } from './components/FeaturesSection';
 import { RepairSection } from './components/RepairSection';
 import { ContactSection } from './components/ContactSection';
+import { FaqSection } from './components/FaqSection';
+import { ReferencesSection } from './components/ReferencesSection';
+import { FactorySection } from './components/FactorySection';
 import { PhoneCall, ArrowRight, Menu, X } from 'lucide-react';
 
 const navItems = [
   { label: "제작 납품", href: "#partner" },
   { label: "설비별 제어반", href: "#services" },
+  { label: "기술 역량", href: "#tech" },
+  { label: "공장·생산", href: "#factory" },
   { label: "제작 사례", href: "#cases" },
   { label: "고장·수리", href: "#repair" },
 ];
@@ -33,7 +38,7 @@ export default function App() {
             </span>
           </div>
 
-          <nav className="hidden lg:flex gap-7 text-sm text-zinc-500">
+          <nav className="hidden xl:flex gap-6 text-sm text-zinc-500">
             {navItems.map((item) => (
               <a key={item.href} href={item.href} className="hover:text-zinc-900 transition-colors">{item.label}</a>
             ))}
@@ -54,7 +59,7 @@ export default function App() {
               견적 문의
             </a>
             <button
-              className="lg:hidden p-1.5 text-zinc-500 hover:text-zinc-900"
+              className="xl:hidden p-1.5 text-zinc-500 hover:text-zinc-900"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="메뉴 열기"
             >
@@ -65,7 +70,7 @@ export default function App() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-zinc-100 bg-white px-4 py-4 space-y-1">
+          <div className="xl:hidden border-t border-zinc-100 bg-white px-4 py-4 space-y-1">
             {[...navItems, { label: "견적 문의", href: "#contact" }].map((item) => (
               <a
                 key={item.href}
@@ -92,11 +97,14 @@ export default function App() {
         <HeroSection />
         <TrustBar />
         <PartnerSection />
+        <ReferencesSection />
         <ServicesSection />
+        <FeaturesSection />
+        <FactorySection />
         <ProcessSection />
         <ProductGallerySection />
-        <FeaturesSection />
         <RepairSection />
+        <FaqSection />
         <ContactSection />
       </main>
 
@@ -109,8 +117,8 @@ export default function App() {
                 <img src={logoImg} alt="SISO 로고" className="h-12 w-auto object-contain brightness-0 invert" />
               </div>
               <p className="text-zinc-500 max-w-sm leading-relaxed text-sm">
-                공장등록 인버터 제어반 제조사.<br />
-                공조기·냉각탑·펌프·FAN용 인버터 제어반을 설계·제작하고 설치·시운전·A/S까지 직접 책임집니다.
+                공장등록 인버터 제어반 제조사 (배전반 및 전기 자동제어반 제조업 28123).<br />
+                공조기·냉각탑·펌프·송풍기용 인버터 제어반과 MCC를 설계·제작하고 설치·시운전·A/S까지 직접 책임집니다.
               </p>
               <div className="space-y-1.5 text-sm">
                 <a href="tel:010-7135-8901" className="flex items-center gap-2 hover:text-white transition-colors">
@@ -126,7 +134,7 @@ export default function App() {
             <div>
               <p className="text-white text-sm font-semibold mb-5">주요 사업분야</p>
               <ul className="space-y-2.5 text-sm">
-                {["펌프 인버터 제어반", "공조기(AHU) 제어반", "냉각탑 제어반", "팬·송풍기 제어반"].map((item, i) => (
+                {["펌프 인버터 제어반", "공조기(AHU) 제어반", "냉각탑 제어반", "팬·송풍기 제어반", "MCC·순환펌프 자동화"].map((item, i) => (
                   <li key={i}>
                     <a href="#services" className="hover:text-white transition-colors flex items-center gap-2">
                       <ArrowRight className="w-3 h-3" /> {item}
@@ -156,13 +164,15 @@ export default function App() {
             <div className="flex flex-col md:flex-row md:flex-wrap items-center justify-center gap-3">
               <p>&copy; 2026 SISO. All rights reserved.</p>
 <span className="hidden md:inline text-zinc-700">|</span>
-<p>상호명 : SISO</p>
+<p>상호명 : 시소(SISO)</p>
 <span className="hidden md:inline text-zinc-700">|</span>
 <p>대표자 : 최한규</p>
 <span className="hidden md:inline text-zinc-700">|</span>
 <p>사업자등록번호 : 160-41-01357</p>
 <span className="hidden md:inline text-zinc-700">|</span>
 <p>사업장 주소 : 경기도 수원시 영통구 매영로159번길 19, 803호</p>
+<span className="hidden md:inline text-zinc-700">|</span>
+<p>공장등록 : 배전반 및 전기 자동제어반 제조업(28123)</p>
             </div>
           </div>
         </div>

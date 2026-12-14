@@ -2,7 +2,12 @@ import { ImageWithFallback } from './figma/ImageWithFallback';
 import { photo, hasPhoto, slotInfo } from '../siteImages';
 
 // 사진이 올라와 있는 칸만 보여 줍니다. 새 사례는 src/assets/photos 에 case-5.jpg 처럼 올리세요.
-const caseSlots = ['case-1', 'case-2', 'case-3', 'case-4', 'case-5', 'case-6', 'case-7', 'case-8'];
+const caseSlots = [
+  'case-1', 'case-2', 'case-3', 'case-4',
+  'case-5', 'case-6', 'case-7', 'case-8',
+  'case-9', 'case-10', 'case-11', 'case-12',
+  'case-13', 'case-14', 'case-15', 'case-16',
+];
 
 export function ProductGallerySection() {
   const cases = caseSlots.filter(hasPhoto);
