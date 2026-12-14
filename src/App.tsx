@@ -25,10 +25,23 @@ import logoImg from './assets/logo.png';
 
 export default function App() {
   // 사진 위에서 우클릭(PC)·길게 누르기(안드로이드) 메뉴와 끌어서 저장을 막습니다.
+  // 사진 위에 어두운 덮개나 제목이 겹쳐 있어도, 누른 자리 아래에 사진이 있으면 막습니다.
+  // 사진이 없는 링크·버튼(첫 화면의 견적 버튼 등)은 그대로 둡니다.
   // 캡처까지 막을 수는 없으므로, 사진 파일에는 워터마크를 함께 넣어 둡니다(scripts/watermark.py).
   useEffect(() => {
-    const blockImageSave = (e: Event) => {
-      if (e.target instanceof HTMLImageElement) e.preventDefault();
+    const isOverImage = (e: MouseEvent) => {
+      const target = e.target;
+      if (target instanceof HTMLImageElement) return true;
+      if (target instanceof Element) {
+        const control = target.closest('a, button');
+        if (control && !control.querySelector('img')) return false;
+      }
+      return document
+        .elementsFromPoint(e.clientX, e.clientY)
+        .some((el) => el instanceof HTMLImageElement);
+    };
+    const blockImageSave = (e: MouseEvent) => {
+      if (isOverImage(e)) e.preventDefault();
     };
     document.addEventListener('contextmenu', blockImageSave);
     document.addEventListener('dragstart', blockImageSave);
