@@ -27,12 +27,14 @@
   2. 파일 이름을 아래 표의 이름으로 맞춰서 업로드 (예: 공장등록증은 `factory-registration.jpg`)
   3. 같은 이름의 파일이 있으면 덮어써집니다. 확장자는 jpg, jpeg, png, webp 모두 가능하지만, 같은 이름은 한 개만 두세요.
   4. 사진 한 장은 **가로·세로 1600px 이하, 500KB 이하**를 권장합니다. 휴대폰 원본(3~10MB)을 그대로 올리면 페이지가 느려집니다.
+  5. 올리기 전에 워터마크를 넣습니다: `python scripts/watermark.py 사진파일` (오른쪽 아래에 작은 SISO 로고와 www.mariv.shop, 촬영 정보도 지워짐). 같은 사진에 두 번 돌리지 마세요.
 
   - 공장등록증(`factory-registration`)과 제작 사례(`case-1`~`case-16`)는 사진을 올린 칸만 화면에 나타납니다.
   - 공장등록증은 반드시 대표자 생년월일·주소, 접수번호, 진위확인 코드를 가린 사본을 올리세요.
   - 협력 파트너 문구는 `src/components/ReferencesSection.tsx`, 공장등록 정보와 생산 체계는 `src/components/FactorySection.tsx`에서 바꿉니다.
   - 협력 파트너와 취급 인버터 브랜드 로고는 `src/assets/logos/`에 있습니다. 고객사 로고는 사용 허락을 받은 뒤에만 넣습니다.
   - 제작 사례의 제목·설명 문구는 `src/siteImages.ts`의 `label`, `sub`에서 바꿉니다.
+  - 사진 저장 방지: 사진 위 우클릭·끌기·길게 눌러 저장은 막혀 있습니다(`src/App.tsx`, `src/styles/globals.css`). 캡처는 막을 수 없어 워터마크로 보완합니다.
   - `service-cooling-tower`는 실제 사진이 없어 AI로 만든 설비 예시 이미지입니다. 실제 시공 사진이 생기면 교체하세요.
 
   | 위치 | 파일 이름 | 내용 | 현재 |

@@ -193,3 +193,10 @@ body {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+
+/* 사진 저장 어렵게: 끌어서 저장, 아이폰 길게 눌러 저장 메뉴 막기 (우클릭은 App.tsx에서 막음) */
+img {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}

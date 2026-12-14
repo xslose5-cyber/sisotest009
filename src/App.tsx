@@ -20,10 +20,24 @@ const navItems = [
   { label: "제작 사례", href: "#cases" },
   { label: "고장·수리", href: "#repair" },
 ];
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import logoImg from './assets/logo.png';
 
 export default function App() {
+  // 사진 위에서 우클릭(PC)·길게 누르기(안드로이드) 메뉴와 끌어서 저장을 막습니다.
+  // 캡처까지 막을 수는 없으므로, 사진 파일에는 워터마크를 함께 넣어 둡니다(scripts/watermark.py).
+  useEffect(() => {
+    const blockImageSave = (e: Event) => {
+      if (e.target instanceof HTMLImageElement) e.preventDefault();
+    };
+    document.addEventListener('contextmenu', blockImageSave);
+    document.addEventListener('dragstart', blockImageSave);
+    return () => {
+      document.removeEventListener('contextmenu', blockImageSave);
+      document.removeEventListener('dragstart', blockImageSave);
+    };
+  }, []);
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
